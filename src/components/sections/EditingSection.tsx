@@ -14,7 +14,7 @@ export function EditingSection() {
     <section
       id="editing"
       aria-labelledby="editing-heading"
-      className="mx-auto max-w-[1320px] scroll-mt-24 px-5 pt-20 pb-12 sm:px-8 lg:px-12 lg:pt-28"
+      className="mx-auto max-w-[1320px] scroll-mt-20 px-4 pt-14 pb-10 sm:px-8 sm:pt-20 sm:pb-12 lg:px-12 lg:pt-28"
     >
       <motion.div
         initial={{ opacity: 0, y: 16 }}
@@ -29,7 +29,7 @@ export function EditingSection() {
         </p>
         <h2
           id="editing-heading"
-          className="font-[family-name:var(--font-display)] text-3xl font-bold text-[#111827] sm:text-4xl"
+          className="font-[family-name:var(--font-display)] text-2xl font-bold text-[#111827] sm:text-4xl"
         >
           {UI_COPY.editing.title[lang]}
         </h2>

@@ -1,9 +1,22 @@
 import type { Metadata, Viewport } from "next";
+import dynamic from "next/dynamic";
 import "./globals.css";
 import { ArchitecturalBackground } from "@/components/ArchitecturalBackground";
 import { Navbar } from "@/components/Navbar";
-import { ContactFooter } from "@/components/ContactFooter";
 import { LanguageProvider } from "@/context/LanguageContext";
+
+const ContactFooter = dynamic(
+  () =>
+    import("@/components/ContactFooter").then((mod) => mod.ContactFooter),
+  {
+    loading: () => (
+      <div
+        aria-hidden="true"
+        className="mt-16 h-[480px] w-full animate-pulse border-t border-[#E5E7EB] bg-white"
+      />
+    ),
+  }
+);
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||

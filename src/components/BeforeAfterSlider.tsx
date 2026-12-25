@@ -86,7 +86,7 @@ export function BeforeAfterSlider() {
                 setPosition(50);
                 setImgError(false);
               }}
-              className={`relative min-h-[44px] rounded-xl border px-4 py-2.5 font-[family-name:var(--font-display)] text-sm font-bold transition-colors duration-200 ${
+              className={`relative min-h-[44px] rounded-xl border px-3.5 py-2 font-[family-name:var(--font-display)] text-xs font-bold transition-colors duration-200 sm:px-4 sm:py-2.5 sm:text-sm ${
                 isSelected
                   ? "border-[#FF5A36] text-[#111827]"
                   : "border-[#E5E7EB] bg-white text-[#4B5563] hover:border-slate-300 hover:text-[#111827]"
@@ -147,6 +147,7 @@ export function BeforeAfterSlider() {
                 alt={`${activeItem.title[lang]} — ${UI_COPY.editing.afterLabel[lang]}`}
                 fill
                 loading="lazy"
+                decoding="async"
                 sizes="(max-width: 1024px) 100vw, 1100px"
                 onError={() => setImgError(true)}
                 className="pointer-events-none object-cover"
@@ -164,6 +165,7 @@ export function BeforeAfterSlider() {
                   alt={`${activeItem.title[lang]} — ${UI_COPY.editing.beforeLabel[lang]}`}
                   fill
                   loading="lazy"
+                  decoding="async"
                   sizes="(max-width: 1024px) 100vw, 1100px"
                   onError={() => setImgError(true)}
                   className="pointer-events-none object-cover"
@@ -171,14 +173,16 @@ export function BeforeAfterSlider() {
               </div>
 
               {/* Left Badge: BEFORE */}
-              <div className="pointer-events-none absolute top-3.5 left-3.5 z-10 rounded-full bg-[#111827]/85 px-3.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
+              <div className="pointer-events-none absolute top-2.5 left-2.5 z-10 max-w-[44%] truncate rounded-full bg-[#111827]/85 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-md sm:top-3.5 sm:left-3.5 sm:max-w-none sm:px-3.5 sm:py-1.5 sm:text-xs">
                 {UI_COPY.editing.beforeLabel[lang]}
               </div>
 
               {/* Right Badge: AFTER */}
-              <div className="pointer-events-none absolute top-3.5 right-3.5 z-10 inline-flex items-center gap-1.5 rounded-full bg-[#FF5A36] px-3.5 py-1.5 text-xs font-bold text-[#111827] shadow-sm">
-                <SlidersHorizontal className="h-3.5 w-3.5" />
-                <span>{UI_COPY.editing.afterLabel[lang]}</span>
+              <div className="pointer-events-none absolute top-2.5 right-2.5 z-10 inline-flex max-w-[48%] items-center gap-1 rounded-full bg-[#FF5A36] px-2.5 py-1 text-[10px] font-bold text-[#111827] shadow-sm sm:top-3.5 sm:right-3.5 sm:max-w-none sm:gap-1.5 sm:px-3.5 sm:py-1.5 sm:text-xs">
+                <SlidersHorizontal className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
+                <span className="truncate">
+                  {UI_COPY.editing.afterLabel[lang]}
+                </span>
               </div>
 
               {/* Vertical Divider Line & Drag Handle */}

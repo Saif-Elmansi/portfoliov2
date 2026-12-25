@@ -479,16 +479,34 @@ export const UI_COPY = {
     },
     stats: [
       {
-        value: { en: "11 Reels", ar: "11 ريل" },
-        label: { en: "AI & Filmed Vertical Video", ar: "ذكاء اصطناعي وتصوير ميداني" },
+        value: {
+          en: "40+ Reels & AI Videos",
+          ar: "+40 ريل وفيديو بالذكاء الاصطناعي",
+        },
+        label: {
+          en: "Commercial & Short-Form Video",
+          ar: "إعلانات ومحتوى فيديو قصير",
+        },
       },
       {
-        value: { en: "Manual Grade", ar: "تعديل يدوي" },
-        label: { en: "Photoshop & Camera Raw", ar: "Photoshop و Camera Raw" },
+        value: {
+          en: "10,000+ Photos Shot",
+          ar: "+10,000 صورة تم تصويرها",
+        },
+        label: {
+          en: "Products, Cafes & Events",
+          ar: "منتجات، كافيهات وإيفنتات",
+        },
       },
       {
-        value: { en: "89 Photos", ar: "89 صورة" },
-        label: { en: "Products, Food & Events", ar: "منتجات، كافيهات وإيفنتات" },
+        value: {
+          en: "Manual Retouch",
+          ar: "تعديل وتلوين يدوي",
+        },
+        label: {
+          en: "Photoshop & Camera Raw",
+          ar: "Photoshop و Camera Raw",
+        },
       },
     ],
   },
@@ -560,13 +578,39 @@ export const UI_COPY = {
     },
     showing: {
       en: (shown: number, total: number) =>
-        `Showing ${shown} of ${total} photos`,
+        `Showing ${shown} of ${total} curated shots (from 10,000+ archive)`,
       ar: (shown: number, total: number) =>
-        `عرض ${shown} من أصل ${total} صورة`,
+        `عرض ${shown} من أصل ${total} صورة مختارة (من أرشيف +10,000 صورة)`,
     },
     loadMore: {
       en: (count: number) => `Show ${count} More`,
       ar: (count: number) => `عرض ${count} صور إضافية`,
+    },
+  },
+  archive: {
+    badge: {
+      en: "From the Vault • Unseen Archive 🗂️",
+      ar: "من الكواليس • أرشيف غير معروض 🗂️",
+    },
+    caption: {
+      en: "There's way more hiding in the vault 😅🔥 (40+ Reels & 10,000+ shots)... I just didn't want to melt your browser! 💻💨 Want the full unseen archive? Message me and I'll send it over.",
+      ar: "والله فيه شغل أكتر بكتير من كده 😅🔥 (+40 ريل و+10,000 صورة في الأرشيف)... بس خفت أرفعهم كلهم الموقع يولّع ويهنجلك المتصفح! 💻💨 لو عايز تشوف الأرشيف كامل (واللقطات اللي متعرضتش فوق) ابعتلي رسالة وهبعتلك كله.",
+    },
+    cta: {
+      en: "See the Full Archive 👀",
+      ar: "ابعتلي الأرشيف كامل 👀",
+    },
+    whatsappUrl: {
+      en:
+        "https://wa.me/201110240042?text=" +
+        encodeURIComponent(
+          "Hi Saif! I checked out your portfolio and would love to see the full unseen archive."
+        ),
+      ar:
+        "https://wa.me/201110240042?text=" +
+        encodeURIComponent(
+          "أهلاً سيف! شفت موقعك وحابب أشوف الأرشيف الكامل واللقطات الإضافية."
+        ),
     },
   },
   skills: {

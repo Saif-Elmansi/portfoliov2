@@ -1,19 +1,10 @@
 import type { ReelItem } from "./portfolioData";
 
+/**
+ * Top 6 curated reels displayed in the main #reels showcase grid.
+ * Index 0 is always the Ruh Esim Perfume reel across desktop & mobile (EN & AR).
+ */
 export const PORTFOLIO_REELS: ReelItem[] = [
-  {
-    id: "comp-14",
-    title: "The Gate — Startup & Tech Investment",
-    subtitle: "AI presenter reel with clean Arabic/English typography and studio lighting.",
-    subCategory: "AI Reels",
-    aspect: "9:16",
-    duration: "00:31",
-    thumbnail: "/portfolio/reels/comp-14-poster.webp",
-    videoSrc: "/portfolio/reels/comp-14.mp4",
-    tags: ["AI Reel", "Voice & Script", "9:16"],
-    clientOrBrief: "The Gate • Technology & Investment",
-    sizeMB: 5.25,
-  },
   {
     id: "commercial-final",
     title: "Ruh Esim — Oriental Perfume Ad",
@@ -26,6 +17,19 @@ export const PORTFOLIO_REELS: ReelItem[] = [
     tags: ["Product Ad", "AI Visuals", "Sound Mix"],
     clientOrBrief: "Ruh Esim Perfumes",
     sizeMB: 6.46,
+  },
+  {
+    id: "comp-14",
+    title: "The Gate — Startup & Tech Investment",
+    subtitle: "AI presenter reel with clean Arabic/English typography and studio lighting.",
+    subCategory: "AI Reels",
+    aspect: "9:16",
+    duration: "00:31",
+    thumbnail: "/portfolio/reels/comp-14-poster.webp",
+    videoSrc: "/portfolio/reels/comp-14.mp4",
+    tags: ["AI Reel", "Voice & Script", "9:16"],
+    clientOrBrief: "The Gate • Technology & Investment",
+    sizeMB: 5.25,
   },
   {
     id: "motion-comp-01",
@@ -53,6 +57,38 @@ export const PORTFOLIO_REELS: ReelItem[] = [
     clientOrBrief: "RED 22 • Salalah",
     sizeMB: 5.33,
   },
+  {
+    id: "commercial-reel-04",
+    title: "Spire Dental Clinic — Dr. Ahmed Hassanein",
+    subtitle: "On-location clinic shoot with clean audio, lighting, and color balance.",
+    subCategory: "Filmed & Edited",
+    aspect: "9:16",
+    duration: "01:10",
+    thumbnail: "/portfolio/reels/commercial-reel-04-poster.webp",
+    videoSrc: "/portfolio/reels/commercial-reel-04.mp4",
+    tags: ["On-Location", "Clinic Shoot", "Color & Audio"],
+    clientOrBrief: "Spire Dental Clinic",
+    sizeMB: 5.98,
+  },
+  {
+    id: "commercial-reel-02",
+    title: "Talking-Head Social Cut",
+    subtitle: "Crisp framing, natural skin tones, and tight conversational pacing.",
+    subCategory: "Filmed & Edited",
+    aspect: "9:16",
+    duration: "00:48",
+    thumbnail: "/portfolio/reels/commercial-reel-02-poster.webp",
+    videoSrc: "/portfolio/reels/commercial-reel-02.mp4",
+    tags: ["Talking-Head", "Clean Cut", "9:16"],
+    clientOrBrief: "Social Content Reel",
+    sizeMB: 6.12,
+  },
+];
+
+/**
+ * Additional processed reels kept ready for instant swapping.
+ */
+export const ARCHIVED_REELS: ReelItem[] = [
   {
     id: "brand-cut-02",
     title: "Smart Comparison — Split-Screen Story",
@@ -117,31 +153,5 @@ export const PORTFOLIO_REELS: ReelItem[] = [
     tags: ["Social Ad", "Hospitality", "Edit"],
     clientOrBrief: "RED 8 • Salalah",
     sizeMB: 4.2,
-  },
-  {
-    id: "commercial-reel-04",
-    title: "Spire Dental Clinic — Dr. Ahmed Hassanein",
-    subtitle: "On-location clinic shoot with clean audio, lighting, and color balance.",
-    subCategory: "Filmed & Edited",
-    aspect: "9:16",
-    duration: "01:10",
-    thumbnail: "/portfolio/reels/commercial-reel-04-poster.webp",
-    videoSrc: "/portfolio/reels/commercial-reel-04.mp4",
-    tags: ["On-Location", "Clinic Shoot", "Color & Audio"],
-    clientOrBrief: "Spire Dental Clinic",
-    sizeMB: 5.98,
-  },
-  {
-    id: "commercial-reel-02",
-    title: "Talking-Head Social Cut",
-    subtitle: "Crisp framing, natural skin tones, and tight conversational pacing.",
-    subCategory: "Filmed & Edited",
-    aspect: "9:16",
-    duration: "00:48",
-    thumbnail: "/portfolio/reels/commercial-reel-02-poster.webp",
-    videoSrc: "/portfolio/reels/commercial-reel-02.mp4",
-    tags: ["Talking-Head", "Clean Cut", "9:16"],
-    clientOrBrief: "Social Content Reel",
-    sizeMB: 6.12,
   },
 ];

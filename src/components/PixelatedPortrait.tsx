@@ -11,14 +11,13 @@ interface PixelatedPortraitProps {
   className?: string;
 }
 
-// Stepped pixel grid widths (nearest-neighbor mosaic -> crystal-clear full resolution)
-const PIXEL_STEPS = [16, 26, 42, 68, 112, 184];
-const TOTAL_DURATION_MS = 1200;
+const PIXEL_STEPS = [18, 30, 48, 80, 140];
+const TOTAL_DURATION_MS = 1050;
 
 export function PixelatedPortrait({
   alt,
-  primarySrc = "/images/saif.jpg",
-  fallbackSrc = "/images/saif.png",
+  primarySrc = "/images/saif.png",
+  fallbackSrc = "/images/saif.jpg",
   sizes = "(max-width: 1024px) 90vw, 38vw",
   className = "object-cover object-[50%_26%]",
 }: PixelatedPortraitProps) {
@@ -29,7 +28,6 @@ export function PixelatedPortrait({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const imgElRef = useRef<HTMLImageElement | null>(null);
 
-  // Draw a crisp nearest-neighbor pixelated frame simulating object-cover (50% 26%)
   const drawPixelStep = useCallback(
     (img: HTMLImageElement, sampleWidth: number) => {
       const canvas = canvasRef.current;
@@ -48,7 +46,6 @@ export function PixelatedPortrait({
       const iw = img.naturalWidth || cw;
       const ih = img.naturalHeight || ch;
 
-      // Calculate object-cover crop rectangle with 50% horizontal, 26% vertical focus
       const containerRatio = cw / ch;
       const imageRatio = iw / ih;
       let sx = 0;
@@ -64,10 +61,7 @@ export function PixelatedPortrait({
         sy = (ih - sh) * 0.26;
       }
 
-      const sampleHeight = Math.max(
-        8,
-        Math.round(sampleWidth * (ch / cw))
-      );
+      const sampleHeight = Math.max(8, Math.round(sampleWidth * (ch / cw)));
 
       const offscreen = document.createElement("canvas");
       offscreen.width = sampleWidth;
@@ -105,8 +99,7 @@ export function PixelatedPortrait({
       const elapsed = now - start;
       const progress = Math.min(1, elapsed / TOTAL_DURATION_MS);
 
-      // First 82% steps through crisp pixel resolutions; final 18% fades into full-res image
-      const stepPhase = Math.min(0.999, progress / 0.82);
+      const stepPhase = Math.min(0.999, progress / 0.8);
       const stepIdx = Math.min(
         PIXEL_STEPS.length - 1,
         Math.floor(stepPhase * PIXEL_STEPS.length)
@@ -119,8 +112,8 @@ export function PixelatedPortrait({
 
       const canvas = canvasRef.current;
       if (canvas) {
-        if (progress > 0.8) {
-          const fade = 1 - (progress - 0.8) / 0.2;
+        if (progress > 0.78) {
+          const fade = 1 - (progress - 0.78) / 0.22;
           canvas.style.opacity = String(Math.max(0, fade));
         } else {
           canvas.style.opacity = "1";
@@ -134,7 +127,6 @@ export function PixelatedPortrait({
       }
     };
 
-    // Render initial blocky mosaic immediately before first rAF
     drawPixelStep(img, PIXEL_STEPS[0]);
     rafId = requestAnimationFrame(tick);
 
@@ -143,15 +135,14 @@ export function PixelatedPortrait({
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-[#F1F5F9]">
+      {/* Above-the-fold LCP image renders immediately at full opacity with priority */}
       <Image
         src={src}
         alt={alt}
         fill
         priority
         sizes={sizes}
-        className={`${className} transition-opacity duration-300 ${
-          loaded ? "opacity-100" : "opacity-0"
-        }`}
+        className={className}
         onLoad={(e) => {
           imgElRef.current = e.currentTarget;
           setLoaded(true);
@@ -159,11 +150,13 @@ export function PixelatedPortrait({
         onError={() => {
           if (src !== fallbackSrc) {
             setSrc(fallbackSrc);
+          } else {
+            setDone(true);
           }
         }}
       />
 
-      {!done && (
+      {loaded && !done && (
         <canvas
           ref={canvasRef}
           aria-hidden="true"

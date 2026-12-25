@@ -205,7 +205,7 @@ export function PhotographySection() {
       <section
         id="photography"
         aria-labelledby="photography-heading"
-        className="mx-auto max-w-[1320px] scroll-mt-24 px-5 pt-20 pb-12 sm:px-8 lg:px-12 lg:pt-28"
+        className="mx-auto max-w-[1320px] scroll-mt-20 px-4 pt-14 pb-10 sm:px-8 sm:pt-20 sm:pb-12 lg:px-12 lg:pt-28"
       >
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -270,7 +270,7 @@ export function PhotographySection() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => handlePhotoFilterChange(tab.key)}
-                className={`relative min-h-[44px] rounded-xl border px-4 py-2.5 font-[family-name:var(--font-display)] text-sm font-bold transition-colors duration-200 ${
+                className={`relative min-h-[44px] rounded-xl border px-3.5 py-2 font-[family-name:var(--font-display)] text-xs font-bold transition-colors duration-200 sm:px-4 sm:py-2.5 sm:text-sm ${
                   active
                     ? "border-[#FF5A36] text-[#111827]"
                     : "border-[#E5E7EB] bg-white text-[#4B5563] hover:border-slate-300 hover:text-[#111827]"
@@ -339,6 +339,7 @@ export function PhotographySection() {
                         alt={photoAlt}
                         fill
                         loading="lazy"
+                        decoding="async"
                         sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, (max-width: 1280px) 31vw, 23vw"
                         onError={() =>
                           setBrokenIds((prev) => ({ ...prev, [photo.id]: true }))
@@ -423,7 +424,7 @@ export function PhotographySection() {
                 stepLightbox(-1);
               }}
               aria-label={lang === "ar" ? "الصورة السابقة" : "Previous photo"}
-              className="absolute top-1/2 start-3 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white text-[#111827] shadow-sm transition-colors hover:border-[#FF5A36] hover:text-[#C83A1A] sm:start-6"
+              className="absolute bottom-16 start-4 z-20 flex h-11 w-11 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white text-[#111827] shadow-sm transition-colors hover:border-[#FF5A36] hover:text-[#C83A1A] sm:top-1/2 sm:bottom-auto sm:start-6 sm:-translate-y-1/2"
             >
               {isRTL ? (
                 <ChevronRight className="h-5 w-5" />
@@ -439,7 +440,7 @@ export function PhotographySection() {
                 stepLightbox(1);
               }}
               aria-label={lang === "ar" ? "الصورة التالية" : "Next photo"}
-              className="absolute top-1/2 end-3 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white text-[#111827] shadow-sm transition-colors hover:border-[#FF5A36] hover:text-[#C83A1A] sm:end-6"
+              className="absolute bottom-16 end-4 z-20 flex h-11 w-11 items-center justify-center rounded-xl border border-[#E5E7EB] bg-white text-[#111827] shadow-sm transition-colors hover:border-[#FF5A36] hover:text-[#C83A1A] sm:top-1/2 sm:bottom-auto sm:end-6 sm:-translate-y-1/2"
             >
               {isRTL ? (
                 <ChevronLeft className="h-5 w-5" />
@@ -456,13 +457,15 @@ export function PhotographySection() {
                 exit={{ opacity: 0, scale: 0.98 }}
                 transition={{ duration: 0.2 }}
                 onClick={(e) => e.stopPropagation()}
-                className="relative h-[74vh] w-[calc(100vw-7rem)] max-w-6xl rounded-2xl border border-[#E5E7EB] bg-white p-3 shadow-xl sm:w-[calc(100vw-9rem)]"
+                className="relative mb-12 h-[66dvh] w-[calc(100vw-1.5rem)] max-w-6xl rounded-2xl border border-[#E5E7EB] bg-white p-2 shadow-xl sm:mb-0 sm:h-[74dvh] sm:w-[calc(100vw-9rem)] sm:p-3"
               >
                 <div className="relative h-full w-full overflow-hidden rounded-xl bg-[#F8F9FA]">
                   <Image
                     src={currentPhoto.image}
                     alt={getPhotoDescriptiveAlt(currentPhoto, lang)}
                     fill
+                    loading="lazy"
+                    decoding="async"
                     sizes="95vw"
                     className="object-contain"
                   />
@@ -493,6 +496,8 @@ export function PhotographySection() {
                   alt=""
                   width={p.width}
                   height={p.height}
+                  loading="lazy"
+                  decoding="async"
                   sizes="95vw"
                 />
               ))}

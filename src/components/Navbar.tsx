@@ -36,7 +36,7 @@ export function Navbar() {
           : "border-b border-[#E5E7EB]/70 bg-[#F8F9FA]/90 backdrop-blur-md"
       }`}
     >
-      <div className="mx-auto flex h-20 max-w-[1320px] items-center justify-between px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto flex h-16 max-w-[1320px] items-center justify-between px-4 sm:px-8 md:h-20 lg:px-12">
         {/* Start: Brand Logo */}
         <Link
           href="#top"
